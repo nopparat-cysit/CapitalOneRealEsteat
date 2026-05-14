@@ -79,7 +79,7 @@ export function ProjectCard({ property, onQuickView }: ProjectCardProps) {
               e.stopPropagation()
               onQuickView()
             }}
-            className="bg-white text-foreground hover:bg-white/90"
+            className="bg-white text-foreground hover:bg-white/90 md:h-10 md:px-4 md:text-sm md:gap-2"
           >
             <Eye className="mr-2 h-4 w-4" />
             Quick View

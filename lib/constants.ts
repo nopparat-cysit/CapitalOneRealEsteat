@@ -135,7 +135,10 @@ export const MOCK_PROPERTIES: Property[] = [
     description: 'Ultra-luxury branded residences offering unparalleled riverside living with Mandarin Oriental service standards.',
     capitalOneInsight: 'One of Bangkok\'s most prestigious addresses. Strong appreciation potential due to limited supply and prime riverfront location.',
     externalUrl: 'https://example.com/mandarin-oriental',
-    images: ['https://static.wixstatic.com/media/72d0f6_e53c6dfa19274453ad49e3fe4e0cca8e~mv2.png/v1/crop/x_138,y_0,w_764,h_800/fill/w_328,h_344,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/2.png 1x, https://static.wixstatic.com/media/72d0f6_e53c6dfa19274453ad49e3fe4e0cca8e~mv2.png/v1/crop/x_138,y_0,w_764,h_800/fill/w_656,h_688,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/2.png 2x', '/images/properties/mandarin-2.jpg'],
+    images: [
+      'https://static.wixstatic.com/media/72d0f6_e53c6dfa19274453ad49e3fe4e0cca8e~mv2.png/v1/crop/x_138,y_0,w_764,h_800/fill/w_328,h_344,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/2.png',
+      'https://static.wixstatic.com/media/72d0f6_6019696c179b4570ad8392739ecdacc4~mv2.png/v1/crop/x_0,y_46,w_1160,h_1215/fill/w_334,h_350,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Screen%20Shot%202566-10-10%20at%2022_01_31.png'
+    ],
     heroImage: 'https://static.wixstatic.com/media/72d0f6_e53c6dfa19274453ad49e3fe4e0cca8e~mv2.png/v1/crop/x_138,y_0,w_764,h_800/fill/w_328,h_344,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/2.png 1x, https://static.wixstatic.com/media/72d0f6_e53c6dfa19274453ad49e3fe4e0cca8e~mv2.png/v1/crop/x_138,y_0,w_764,h_800/fill/w_656,h_688,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/2.png 2x',
     badge: 'featured',
     isFeatured: true,

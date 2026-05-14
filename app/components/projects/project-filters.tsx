@@ -1,5 +1,6 @@
 'use client'
 
+import { useMemo, useCallback } from 'react'
 import { Search, SlidersHorizontal, X } from 'lucide-react'
 import { Input } from '../ui/input'
 import { Button } from '../ui/button'
@@ -43,11 +44,11 @@ export function ProjectFilters({ filters, onFiltersChange, totalResults }: Proje
     filters.priceMin || filters.priceMax,
   ].filter(Boolean).length
 
-  const clearFilters = () => {
+  const clearFilters = useCallback(() => {
     onFiltersChange({ search: filters.search })
-  }
+  }, [filters.search, onFiltersChange])
 
-  const FilterContent = () => (
+  const FilterContent = useMemo(() => (
     <div className="space-y-6">
       {/* Property Type */}
       <div>
@@ -164,7 +165,7 @@ export function ProjectFilters({ filters, onFiltersChange, totalResults }: Proje
         </Button>
       )}
     </div>
-  )
+  ), [filters, onFiltersChange, activeFiltersCount, clearFilters])
 
   return (
     <div className="sticky top-16 z-40 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
