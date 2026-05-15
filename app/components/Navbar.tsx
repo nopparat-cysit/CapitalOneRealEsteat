@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { usePathname } from 'next/navigation'
 import Link from 'next/link'
 import { Menu, X, Home, Building, Users, Phone } from 'lucide-react'
 import { cn } from '@/lib/utils'
@@ -13,7 +14,13 @@ const navItems = [
 ]
 
 export default function Navbar() {
+  const pathname = usePathname()
   const [isOpen, setIsOpen] = useState(false)
+
+  // Hide navbar on admin pages
+  if (pathname?.startsWith('/admin')) {
+    return null
+  }
 
   return (
     <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm shadow-sm border-b border-gray-100">

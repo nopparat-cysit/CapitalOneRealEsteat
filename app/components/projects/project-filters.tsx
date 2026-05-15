@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useCallback } from 'react'
+import { useCallback } from 'react'
 import { Search, SlidersHorizontal, X } from 'lucide-react'
 import { Input } from '../ui/input'
 import { Button } from '../ui/button'
@@ -36,21 +36,16 @@ function formatPrice(value: number): string {
   return `${(value / 1000).toFixed(0)}K`
 }
 
-export function ProjectFilters({ filters, onFiltersChange, totalResults }: ProjectFiltersProps) {
-  const activeFiltersCount = [
-    filters.propertyType?.length,
-    filters.status?.length,
-    filters.location?.length,
-    filters.priceMin || filters.priceMax,
-  ].filter(Boolean).length
+interface FilterPanelContentProps {
+  filters: PropertyFilters
+  onFiltersChange: (filters: PropertyFilters) => void
+  activeFiltersCount: number
+  clearFilters: () => void
+}
 
-  const clearFilters = useCallback(() => {
-    onFiltersChange({ search: filters.search })
-  }, [filters.search, onFiltersChange])
-
-  const FilterContent = useMemo(() => (
+function FilterPanelContent({ filters, onFiltersChange, activeFiltersCount, clearFilters }: FilterPanelContentProps) {
+  return (
     <div className="space-y-6">
-      {/* Property Type */}
       <div>
         <label className="mb-2 block text-sm font-medium text-foreground">Property Type</label>
         <Select
@@ -73,7 +68,6 @@ export function ProjectFilters({ filters, onFiltersChange, totalResults }: Proje
         </Select>
       </div>
 
-      {/* Status */}
       <div>
         <label className="mb-2 block text-sm font-medium text-foreground">Status</label>
         <Select
@@ -96,7 +90,6 @@ export function ProjectFilters({ filters, onFiltersChange, totalResults }: Proje
         </Select>
       </div>
 
-      {/* Location */}
       <div>
         <label className="mb-2 block text-sm font-medium text-foreground">Location</label>
         <Select
@@ -119,7 +112,6 @@ export function ProjectFilters({ filters, onFiltersChange, totalResults }: Proje
         </Select>
       </div>
 
-      {/* Price Range */}
       <div>
         <label className="mb-2 block text-sm font-medium text-foreground">Price Range</label>
         <div className="px-2">
@@ -139,7 +131,6 @@ export function ProjectFilters({ filters, onFiltersChange, totalResults }: Proje
         </div>
       </div>
 
-      {/* Quick Price Ranges */}
       <div className="flex flex-wrap gap-2">
         {PRICE_RANGES.slice(0, 4).map((range) => (
           <button
@@ -158,20 +149,31 @@ export function ProjectFilters({ filters, onFiltersChange, totalResults }: Proje
         ))}
       </div>
 
-      {/* Clear Filters */}
       {activeFiltersCount > 0 && (
         <Button variant="outline" onClick={clearFilters} className="w-full">
           Clear All Filters
         </Button>
       )}
     </div>
-  ), [filters, onFiltersChange, activeFiltersCount, clearFilters])
+  )
+}
+
+export function ProjectFilters({ filters, onFiltersChange, totalResults }: ProjectFiltersProps) {
+  const activeFiltersCount = [
+    filters.propertyType?.length,
+    filters.status?.length,
+    filters.location?.length,
+    filters.priceMin || filters.priceMax,
+  ].filter(Boolean).length
+
+  const clearFilters = useCallback(() => {
+    onFiltersChange({ search: filters.search })
+  }, [filters.search, onFiltersChange])
 
   return (
     <div className="sticky top-16 z-40 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          {/* Search & Results Count */}
           <div className="flex flex-1 items-center gap-4">
             <div className="relative flex-1 sm:max-w-md">
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
@@ -188,7 +190,6 @@ export function ProjectFilters({ filters, onFiltersChange, totalResults }: Proje
             </span>
           </div>
 
-          {/* Desktop Filters */}
           <div className="hidden items-center gap-3 lg:flex">
             <Select
               value={filters.propertyType?.[0] || ''}
@@ -255,7 +256,6 @@ export function ProjectFilters({ filters, onFiltersChange, totalResults }: Proje
             )}
           </div>
 
-          {/* Mobile Filter Button */}
           <Sheet>
             <SheetTrigger asChild className="lg:hidden">
               <Button variant="outline" className="relative">
@@ -276,13 +276,17 @@ export function ProjectFilters({ filters, onFiltersChange, totalResults }: Proje
                 <SheetTitle>Filter Projects</SheetTitle>
               </SheetHeader>
               <div className="mt-4 overflow-y-auto pb-8">
-                <FilterContent />
+                <FilterPanelContent
+                  filters={filters}
+                  onFiltersChange={onFiltersChange}
+                  activeFiltersCount={activeFiltersCount}
+                  clearFilters={clearFilters}
+                />
               </div>
             </SheetContent>
           </Sheet>
         </div>
 
-        {/* Mobile Results Count */}
         <div className="mt-2 text-sm text-muted-foreground sm:hidden">
           {totalResults} {totalResults === 1 ? 'project' : 'projects'} found
         </div>

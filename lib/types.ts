@@ -18,6 +18,8 @@ export interface Property {
   description: string
   capitalOneInsight?: string
   externalUrl?: string
+  contactPhone?: string
+  contactLink?: string
   images: string[]
   heroImage: string
   badge?: 'new_launch' | 'best_investment' | 'featured'

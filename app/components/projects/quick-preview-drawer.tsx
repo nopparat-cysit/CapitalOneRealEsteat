@@ -368,26 +368,26 @@ export function QuickPreviewDrawer({
           <div className="sticky bottom-0 border-t bg-background p-4">
             <div className="flex gap-3">
               {property.externalUrl && (
-                <Button size="lg" asChild className="flex-1 bg-primary text-primary-foreground">
+                <Button size="lg" asChild className="flex-1 bg-primary text-primary-foreground h-12">
                   <a href={property.externalUrl} target="_blank" rel="noopener noreferrer">
                     <ExternalLink className="mr-2 h-4 w-4" />
                     Visit Project Site
                   </a>
                 </Button>
               )}
-              <Button size="lg" variant="outline" asChild className="flex-1">
+              <Button size="lg" variant="outline" asChild className="flex-1 h-12">
                 <a
-                  href={`https://line.me/ti/p/${COMPANY_INFO.lineId}`}
+                  href={property.contactLink || `https://line.me/ti/p/${COMPANY_INFO.lineId}`}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <MessageCircle className="mr-2 h-4 w-4" />
-                  Line
+                  <MessageCircle className=" h-4 w-4" />
+                  
                 </a>
               </Button>
-              <Button size="lg" variant="outline" asChild className="flex-1">
-                <a href={`tel:${COMPANY_INFO.phone}`}>
-                  <Phone className="h-4 w-4" />
+              <Button size="lg" variant="outline" className="h-12 w-16">
+                <a href={`tel:${property.contactPhone || COMPANY_INFO.phone}`}>
+                  <Phone className="h-5 w-5" />
                 </a>
               </Button>
             </div>
