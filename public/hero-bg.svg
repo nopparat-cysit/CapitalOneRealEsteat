@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="heroGradient" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b234a" />
+      <stop offset="100%" stop-color="#1d4b81" />
+    </linearGradient>
+    <filter id="blur">
+      <feGaussianBlur stdDeviation="120" />
+    </filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#heroGradient)" filter="url(#blur)" />
+  <circle cx="1120" cy="210" r="280" fill="#ffffff20" />
+  <circle cx="380" cy="620" r="320" fill="#ffffff0f" />
+  <circle cx="860" cy="520" r="220" fill="#ffffff10" />
+</svg>
