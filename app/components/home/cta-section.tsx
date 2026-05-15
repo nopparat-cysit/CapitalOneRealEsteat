@@ -13,7 +13,7 @@ export function CTASection() {
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-center text-center">
-          <h2 className="max-w-2xl font-serif text-3xl font-bold tracking-tight text-primary-foreground sm:text-4xl">
+          <h2 className="max-w-2xl font-sans text-3xl font-bold tracking-tight text-primary-foreground sm:text-4xl">
             Ready to Find Your Perfect Property?
           </h2>
           <p className="mt-4 max-w-xl text-lg text-primary-foreground/80">

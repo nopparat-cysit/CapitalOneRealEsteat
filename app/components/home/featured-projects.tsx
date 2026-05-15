@@ -28,11 +28,11 @@ function formatPrice(price: number): string {
 function getBadgeVariant(badge: string | undefined) {
   switch (badge) {
     case 'new_launch':
-      return 'bg-green-500/10 text-green-700 border-green-500/20'
+      return 'bg-green-600 text-white border-green-600'
     case 'best_investment':
-      return 'bg-secondary/10 text-secondary border-secondary/20'
+      return 'bg-secondary text-white border-secondary'
     case 'featured':
-      return 'bg-primary/10 text-primary border-primary/20'
+      return 'bg-primary text-white border-primary'
     default:
       return 'bg-muted text-muted-foreground'
   }
@@ -71,7 +71,6 @@ function PropertyCard({ property, onClick }: { property: Property; onClick: () =
 
         {property.badge && (
           <Badge
-            variant="outline"
             className={cn(
               'absolute left-3 top-3 border font-medium',
               getBadgeVariant(property.badge)
@@ -82,7 +81,7 @@ function PropertyCard({ property, onClick }: { property: Property; onClick: () =
         )}
 
         <div className="absolute bottom-3 left-3">
-          <span className="font-serif text-xl font-bold text-white">
+          <span className="font-sans text-xl font-bold text-white">
             {formatPrice(property.priceFrom)} THB
           </span>
           {property.priceTo && (
@@ -92,16 +91,16 @@ function PropertyCard({ property, onClick }: { property: Property; onClick: () =
       </div>
 
       <CardContent className="p-4">
-        <h3 className="font-serif text-lg font-semibold text-foreground line-clamp-1 group-hover:text-primary">
+        <h3 className="font-sans text-lg font-semibold text-foreground line-clamp-1 group-hover:text-primary">
           {property.name}
         </h3>
         <div className="mt-1 flex items-center gap-1 text-sm text-muted-foreground">
           <MapPin className="h-3.5 w-3.5" />
           <span className="line-clamp-1">{property.locationName}</span>
-          {property.locationBts && (
+          {property.locationStation && (
             <>
               <span className="mx-1">·</span>
-              <span>BTS {property.locationBts}</span>
+              <span>{property.locationStation}</span>
             </>
           )}
         </div>
@@ -120,18 +119,18 @@ function PropertyCard({ property, onClick }: { property: Property; onClick: () =
 
 function ViewAllCard({ category }: { category: string }) {
   return (
-    <Card className="group flex h-full min-h-[320px] cursor-pointer overflow-hidden border-2 border-dashed border-border/50 bg-muted/30 transition-all duration-300 hover:border-secondary hover:bg-secondary/5">
-      <CardContent className="flex flex-col items-center justify-center p-6 text-center">
+    <Card className="group flex h-full min-h-[320px] cursor-pointer flex-col items-center justify-center overflow-hidden border-2 border-dashed border-border/50 bg-muted/30 transition-all duration-300 hover:border-secondary hover:bg-secondary/5">
+      <CardContent className="flex flex-col items-center justify-center p-6 text-center w-full">
         <div className="flex h-16 w-16 items-center justify-center rounded-full bg-secondary/10 transition-transform group-hover:scale-110">
           <Grid3X3 className="h-8 w-8 text-secondary" />
         </div>
-        <h3 className="mt-4 font-serif text-xl font-semibold text-foreground">
+        <h3 className="mt-4 font-sans text-xl font-semibold text-foreground">
           View All Projects
         </h3>
         <p className="mt-2 text-sm text-muted-foreground">
           Browse our complete portfolio
         </p>
-        <Button asChild className="mt-6 group/btn">
+        <Button asChild variant="outline" className="mt-6 group/btn border-secondary text-secondary hover:bg-secondary hover:text-secondary-foreground">
           <Link href="/projects">
             Explore Now
             <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover/btn:translate-x-1" />
@@ -200,7 +199,7 @@ export function FeaturedProjects() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-center justify-between gap-6 sm:flex-row">
           <div>
-            <h2 className="font-serif text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+            <h2 className="font-sans text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
               Featured Projects
             </h2>
             <p className="mt-2 text-lg text-muted-foreground">
@@ -274,16 +273,7 @@ export function FeaturedProjects() {
           </div>
         </div>
 
-        {filteredProperties.length > 6 && (
-          <div className="mt-8 text-center">
-            <Button asChild variant="outline" size="lg">
-              <Link href="/projects">
-                View All {filteredProperties.length} Projects
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
-            </Button>
-          </div>
-        )}
+        
 
         <QuickPreviewDrawer
           property={selectedProperty}

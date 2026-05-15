@@ -13,6 +13,7 @@ import {
   ChevronRight,
   Calendar,
   Sparkles,
+  Train,
   X,
   ArrowRight,
 } from 'lucide-react'
@@ -21,7 +22,6 @@ import { Button } from '../ui/button'
 import { Badge } from '../ui/badge'
 import { cn } from '@/lib/utils'
 import { COMPANY_INFO, MOCK_PROPERTIES } from '@/lib/constants'
-import { PropertyMap } from './property-map'
 import type { Property } from '@/lib/types'
 
 interface QuickPreviewDrawerProps {
@@ -41,11 +41,11 @@ function formatPrice(price: number): string {
 function getBadgeVariant(badge: string | undefined) {
   switch (badge) {
     case 'new_launch':
-      return 'bg-green-500/10 text-green-700 border-green-500/20'
+      return 'bg-green-600 text-white border-green-600'
     case 'best_investment':
-      return 'bg-secondary/10 text-secondary border-secondary/20'
+      return 'bg-secondary text-white border-secondary'
     case 'featured':
-      return 'bg-primary/10 text-primary border-primary/20'
+      return 'bg-primary text-white border-primary'
     default:
       return 'bg-muted text-muted-foreground'
   }
@@ -139,7 +139,7 @@ export function QuickPreviewDrawer({
           {/* Property Header */}
           <SheetHeader className="flex items-between flex-row justify-between bg-background p-3">
             <div className="min-w-0 flex-1">
-              <SheetTitle className="font-serif text-xl">{property.name}</SheetTitle>
+              <SheetTitle className="font-sans text-xl">{property.name}</SheetTitle>
               <div className="mt-1 flex items-center gap-2 text-sm text-muted-foreground">
                 <MapPin className="h-4 w-4 shrink-0" />
                 <span className="truncate">{property.locationName}</span>
@@ -180,9 +180,8 @@ export function QuickPreviewDrawer({
 
               {/* Badge */}
               {property.badge && (
-                <Badge
-                  variant="outline"
-                  className={cn(
+<Badge
+            className={cn(
                     'absolute left-4 top-4 border font-medium',
                     getBadgeVariant(property.badge)
                   )}
@@ -222,7 +221,7 @@ export function QuickPreviewDrawer({
               <div className="flex items-baseline justify-between">
                 <div>
                   <span className="text-sm text-muted-foreground">Starting from</span>
-                  <div className="font-serif text-2xl font-bold text-primary">
+                  <div className="font-sans text-2xl font-bold text-primary">
                     {formatPrice(property.priceFrom)} THB
                   </div>
                   {property.priceTo && (
@@ -242,7 +241,7 @@ export function QuickPreviewDrawer({
               </div>
             </div>
 
-            {/* Property Facts */}
+{/* Property Facts */}
             <div className="border-b p-4">
               <h4 className="mb-3 font-semibold text-foreground">Property Facts</h4>
               <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
@@ -262,12 +261,12 @@ export function QuickPreviewDrawer({
                     <div className="text-xs text-muted-foreground">District</div>
                   </div>
                 </div>
-                {property.locationBts && (
+                {property.locationStation && (
                   <div className="flex items-center gap-2">
-                    <Calendar className="h-5 w-5 text-muted-foreground" />
+                    <Train className="h-5 w-5 text-muted-foreground" />
                     <div>
-                      <div className="text-sm font-medium">BTS {property.locationBts}</div>
-                      <div className="text-xs text-muted-foreground">Nearest Station</div>
+                      <div className="text-sm font-medium">{property.locationStation}</div>
+                      <div className="text-xs text-muted-foreground">Station</div>
                     </div>
                   </div>
                 )}
@@ -313,18 +312,16 @@ export function QuickPreviewDrawer({
             {/* Map */}
             <div className="p-4">
               <h4 className="mb-3 font-semibold text-foreground">Location</h4>
-              <PropertyMap property={property} className="h-[200px] w-full rounded-lg" />
               <div className="mt-2 text-sm text-muted-foreground">
                 {property.locationName}
-                {property.locationBts && ` · BTS ${property.locationBts}`}
-                {property.locationMrt && ` · MRT ${property.locationMrt}`}
+                {property.locationStation && ` · ${property.locationStation}`}
               </div>
             </div>
 
             {/* Recommended Properties */}
             {recommendedProperties.length > 0 && (
               <div className="border-t p-4">
-                <h4 className="mb-3 font-semibold text-foreground">แนะนำสำหรับคุณ</h4>
+                <h4 className="mb-3 font-semibold text-foreground">Recommended for You</h4>
                 <div className="space-y-3">
                   {recommendedProperties.map((p) => {
                     const imgUrl = p.heroImage.split(' ')[0]
@@ -375,14 +372,14 @@ export function QuickPreviewDrawer({
                   </a>
                 </Button>
               )}
-              <Button size="lg" variant="outline" asChild className="flex-1 h-12">
+<Button size="lg" variant="outline" asChild className="flex-1 h-12">
                 <a
                   href={property.contactLink || `https://line.me/ti/p/${COMPANY_INFO.lineId}`}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
                   <MessageCircle className=" h-4 w-4" />
-                  
+                  <span className="hidden sm:inline">Contact</span>
                 </a>
               </Button>
               <Button size="lg" variant="outline" className="h-12 w-16">

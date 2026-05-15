@@ -43,7 +43,7 @@ export default function ProjectsPage() {
           property.locationName.toLowerCase().includes(searchLower) ||
           property.developer.toLowerCase().includes(searchLower) ||
           property.locationDistrict?.toLowerCase().includes(searchLower) ||
-          property.locationBts?.toLowerCase().includes(searchLower)
+          property.locationStation?.toLowerCase().includes(searchLower)
         if (!matchesSearch) return false
       }
 
@@ -99,7 +99,7 @@ export default function ProjectsPage() {
       {/* Page Header */}
       <div className="bg-primary py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h1 className="text-center font-serif text-3xl font-bold text-primary-foreground sm:text-4xl">
+          <h1 className="text-center font-sans text-3xl font-bold text-primary-foreground sm:text-4xl">
             Explore Our Projects
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-center text-lg text-primary-foreground/80">
@@ -145,7 +145,7 @@ export default function ProjectsPage() {
                   />
                 </svg>
               </div>
-              <h3 className="mt-4 font-serif text-xl font-semibold text-foreground">
+              <h3 className="mt-4 font-sans text-xl font-semibold text-foreground">
                 No properties found
               </h3>
               <p className="mt-2 max-w-md text-muted-foreground">

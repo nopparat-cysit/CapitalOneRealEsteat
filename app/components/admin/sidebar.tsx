@@ -1,15 +1,13 @@
 'use client'
 
 import Link from 'next/link'
-import Image from 'next/image'
 import { usePathname } from 'next/navigation'
-import { Building, Settings, Plus, LogOut } from 'lucide-react'
+import { Building, MessageCircle, LogOut } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 const sidebarLinks = [
   { href: '/admin/projects', label: 'All Projects', icon: Building },
-  { href: '/admin/projects/new', label: 'Add Project', icon: Plus },
-  { href: '/admin/settings', label: 'Settings', icon: Settings },
+  { href: '/admin/contact', label: 'Contact', icon: MessageCircle },
 ]
 
 export function AdminSidebar() {
@@ -17,16 +15,12 @@ export function AdminSidebar() {
 
   return (
     <div className="flex h-screen flex-col">
-      <div className="border-b border-primary-foreground/10 p-6">
+      <div className="flex justify-center border-b border-primary-foreground/10 p-6">
         <Link href="/admin/projects" className="flex flex-col gap-2">
-          <Image
-            src="/images/logo.png"
-            alt="Capital One Real Estate"
-            width={160}
-            height={36}
-            className="h-9 w-auto"
-          />
-          <span className="text-xs font-medium uppercase tracking-wider text-secondary">Admin Panel</span>
+          <span className="text-4xl font-bold text-primary-foreground">
+            <span className="text-white">Capital</span>One
+          </span>
+          <span className="text-xl flex justify-center font-medium uppercase tracking-wider text-white">Admin Panel</span>
         </Link>
       </div>
 

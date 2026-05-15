@@ -23,7 +23,7 @@ export default function SettingsPage() {
     <div className="space-y-8">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="font-serif text-3xl font-bold text-foreground">Settings</h1>
+          <h1 className="font-sans text-3xl font-bold text-foreground">Settings</h1>
           <p className="mt-1 text-muted-foreground">
             Manage your contact and social media
           </p>

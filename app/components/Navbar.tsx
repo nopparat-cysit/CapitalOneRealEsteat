@@ -7,10 +7,10 @@ import { Menu, X, Home, Building, Users, Phone } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 const navItems = [
-  { href: '/', label: 'หน้าหลัก', icon: Home },
-  { href: '/projects', label: 'โครงการ', icon: Building },
-  { href: '/about', label: 'เกี่ยวกับเรา', icon: Users },
-  { href: '/contact', label: 'ติดต่อเรา', icon: Phone },
+  { href: '/', label: 'Home', icon: Home },
+  { href: '/projects', label: 'Projects', icon: Building },
+  { href: '/about', label: 'About Us', icon: Users },
+  { href: '/contact', label: 'Contact', icon: Phone },
 ]
 
 export default function Navbar() {
@@ -52,7 +52,7 @@ export default function Navbar() {
               href="/contact"
               className="bg-[oklch(0.3_0.12_250)] text-white px-5 py-2 rounded-lg hover:bg-[oklch(0.25_0.1_250)] transition-colors font-medium text-sm"
             >
-              ปรึกษาฟรี
+              Get in Touch
             </Link>
           </div>
 
@@ -88,7 +88,7 @@ export default function Navbar() {
                 onClick={() => setIsOpen(false)}
                 className="block w-full text-center bg-[oklch(0.3_0.12_250)] text-white px-5 py-3 rounded-lg hover:bg-[oklch(0.25_0.1_250)] transition-colors font-medium"
               >
-                ปรึกษาฟรี
+                Contact
               </Link>
             </div>
           </div>

@@ -40,7 +40,7 @@ export function HeroSection() {
         <div className="flex flex-col items-center text-center">
          
           {/* Main Headline */}
-          <h1 className="max-w-4xl text-balance font-serif text-4xl font-bold tracking-tight text-primary-foreground sm:text-5xl lg:text-6xl">
+          <h1 className="max-w-4xl text-balance font-sans text-4xl font-bold tracking-tight text-primary-foreground sm:text-5xl lg:text-6xl">
             <span className="text-secondary">{COMPANY_INFO.tagline.split(',')[0]},</span>
             <br />
             {COMPANY_INFO.tagline.split(',')[1]}
@@ -98,7 +98,7 @@ export function HeroSection() {
             ].map((stat) => (
               <div key={stat.label} className="flex flex-col items-center">
                 <stat.icon className="mb-2 h-6 w-6 text-secondary" />
-                <span className="font-serif text-3xl font-bold text-primary-foreground">{stat.value}</span>
+                <span className="font-sans text-3xl font-bold text-primary-foreground">{stat.value}</span>
                 <span className="text-sm text-primary-foreground/70">{stat.label}</span>
               </div>
             ))}

@@ -31,7 +31,7 @@ export function WhyCapitalOne() {
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
           {/* Left Column - Content */}
           <div>
-            <h2 className="font-serif text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+            <h2 className="font-sans text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
               Why Choose <span className="text-secondary">Capital One</span>?
             </h2>
             <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
@@ -58,7 +58,7 @@ export function WhyCapitalOne() {
           {/* Right Column - Timeline */}
           <div className="relative">
             <div className="rounded-2xl border border-border/50 bg-card p-6 sm:p-8">
-              <h3 className="font-serif text-xl font-semibold text-foreground">Our Journey</h3>
+              <h3 className="font-sans text-xl font-semibold text-foreground">Our Journey</h3>
               <div className="mt-6 space-y-0">
                 {MILESTONES.map((milestone, index) => (
                   <div key={milestone.year} className="relative flex gap-4 pb-6 last:pb-0">

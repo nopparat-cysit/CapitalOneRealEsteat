@@ -9,10 +9,9 @@ export interface Property {
   priceTo?: number
   locationName: string
   locationDistrict?: string
-  locationBts?: string
-  locationMrt?: string
-  latitude: number
-  longitude: number
+  locationStation?: string
+  latitude?: number
+  longitude?: number
   unitsTotal?: number
   facilities: string[]
   description: string

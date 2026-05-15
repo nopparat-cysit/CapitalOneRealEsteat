@@ -163,10 +163,17 @@ export function ImageUpload({
                 heroImage === image && 'ring-2 ring-secondary ring-offset-2'
               )}
             >
-              {/* Placeholder since we don't have actual images */}
-              <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-primary/20 to-primary/40">
-                <ImageIcon className="h-8 w-8 text-primary/30" />
-              </div>
+              {image.startsWith('http') || image.startsWith('/images') ? (
+                <img 
+                  src={image} 
+                  alt={`Property ${index + 1}`}
+                  className="h-full w-full object-cover"
+                />
+              ) : (
+                <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-primary/20 to-primary/40">
+                  <ImageIcon className="h-8 w-8 text-primary/30" />
+                </div>
+              )}
 
               {/* Hero Badge */}
               {heroImage === image && (

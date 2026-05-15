@@ -49,8 +49,7 @@ export function ProjectForm({ initialData, isEditing = false }: ProjectFormProps
     priceTo: undefined,
     locationName: '',
     locationDistrict: '',
-    locationBts: '',
-    locationMrt: '',
+    locationStation: '',
     latitude: 13.7563,
     longitude: 100.5018,
     unitsTotal: undefined,
@@ -122,7 +121,7 @@ return (
         <div className="flex items-center gap-4">
     
           <div>
-            <h1 className="font-serif text-3xl font-bold text-foreground">
+            <h1 className="font-sans text-3xl font-bold text-foreground">
               {isEditing ? 'Edit Project' : 'Add New Project'}
             </h1>
             <p className="mt-1 text-muted-foreground">
@@ -276,11 +275,11 @@ return (
                     required
                     className="bg-background"
                   />
-                  {formData.priceFrom > 0 && (
+                  {/* {formData.priceFrom > 0 && (
                     <p className="text-sm font-medium text-green-600">
                       {(formData.priceFrom / 1000000).toFixed(1)}M THB
                     </p>
-                  )}
+                  )} */}
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="priceTo" className="text-sm font-medium">Maximum Price (THB)</Label>
@@ -348,27 +347,15 @@ return (
                 </div>
               </div>
 
-              <div className="grid gap-5 md:grid-cols-2">
-                <div className="space-y-2">
-                  <Label htmlFor="locationBts" className="text-sm font-medium">Nearest BTS Station</Label>
-                  <Input
-                    id="locationBts"
-                    value={formData.locationBts || ''}
-                    onChange={(e) => updateField('locationBts', e.target.value)}
-                    placeholder="e.g., Phrom Phong"
-                    className="bg-background"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="locationMrt" className="text-sm font-medium">Nearest MRT Station</Label>
-                  <Input
-                    id="locationMrt"
-                    value={formData.locationMrt || ''}
-                    onChange={(e) => updateField('locationMrt', e.target.value)}
-                    placeholder="e.g., Sukhumvit"
-                    className="bg-background"
-                  />
-                </div>
+              <div className="space-y-2">
+                <Label htmlFor="locationStation" className="text-sm font-medium">Nearest Station</Label>
+                <Input
+                  id="locationStation"
+                  value={formData.locationStation || ''}
+                  onChange={(e) => updateField('locationStation', e.target.value)}
+                  placeholder="e.g., Phrom Phong BTS / Sukhumvit MRT"
+                  className="bg-background"
+                />
               </div>
             </CardContent>
           </Card>

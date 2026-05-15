@@ -1,7 +1,6 @@
 export interface Property {
   id: string
   name: string
-  nameTh?: string
   developer: string
   propertyType: 'condo' | 'house' | 'villa' | 'townhouse'
   status: 'new_launch' | 'under_construction' | 'ready_to_move'
@@ -9,20 +8,17 @@ export interface Property {
   priceTo?: number
   locationName: string
   locationDistrict?: string
-  locationBts?: string
-  locationMrt?: string
-  latitude: number
-  longitude: number
+  locationStation?: string
   unitsTotal?: number
   facilities: string[]
   description: string
   capitalOneInsight?: string
   externalUrl?: string
+  contactPhone?: string
+  contactLink?: string
   images: string[]
   heroImage: string
   badge?: 'new_launch' | 'best_investment' | 'featured'
-  seoKeywords?: string[]
-  seoDescription?: string
   isFeatured: boolean
   createdAt: string
   updatedAt: string
